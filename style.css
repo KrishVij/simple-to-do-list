@@ -1,0 +1,60 @@
+h1 {
+
+	text-align: center;
+}
+
+.SearchBar {
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 400px; 
+	height: 50px;
+	margin: 0 auto;
+}
+
+.SearchBar input {
+	flex: 1;
+	background: transparent;
+	font-size: 16px;
+	padding: 10px;
+}
+
+.AddButton {
+
+	font-size: 20px;
+	background: blue;
+	color: white;
+	border-radius: 0.5rem;
+	padding: 9px;
+}
+
+.AddButton:hover {
+
+	background: lightblue;
+	color: blue;
+}
+
+.FilterButton {
+
+	font-size: 20px;
+	background: orange;
+	color: black;
+	border-radius: 0.5rem;
+	padding: 9px;
+
+}
+
+.FilterButton:hover {
+
+	background: purple;
+}
+
+.Tasks {
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+}
