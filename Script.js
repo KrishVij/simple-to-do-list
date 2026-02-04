@@ -7,6 +7,7 @@ function stylizeDiv(newDiv) {
 		newDiv.style.display				= 'flex';
 		newDiv.style.alignItems			= 'center';
 		newDiv.style.justifyContent = 'space-between';
+		newDiv.style.flexWrap       = 'wrap';
 		newDiv.style.fontSize				= '20px';
 		newDiv.style.padding				= '30px';
 		newDiv.style.background			= 'grey';
@@ -25,7 +26,7 @@ function stylizeButtonWrapper(buttonWrapper) {
 
 function addTask() {
 
-		const task = document.querySelector(".taskEnterField").value;
+		const task = taskEnterField.value;
 		if (!task.trim()) return;
 		const exists = taskObjects.some( (t) => t.taskName === task )
 
@@ -51,20 +52,52 @@ function addTask() {
 		editButton.style.background = 'green';
 		const editButtonText = document.createTextNode("Edit");
 		editButton.appendChild(editButtonText);
+		// editButton.addEventListener("click", () => {
+
+		// 		if (editButton.textContent === "Edit") {
+
+		// 				const newInput = document.createElement("input");
+		// 				newInput.classList.add("editedTaskField");
+		// 				newInput.type = "text";
+		// 				newInput.placeholder = "Edit your current task...";
+		// 				newDiv.appendChild(newInput);
+		// 				const editButtonButTextIsSave = document.createTextNode("Save");
+		// 				editButton.removeChild(editButtonText);
+		// 				editButton.appendChild(editButtonButTextIsSave);
+		// 		}else if (editButton.textContent === "Save") {
+
+		// 				const editedTask = newDiv.querySelector(".editedTaskField").value;
+		// 				newDiv.removeChild(newContent);
+		// 				const textNode = newDiv.createTextNode(editedTask);
+		// 				newDiv.appendChild(textNode);
+		// 				newDiv.removeChild(newInput);
+		// 				newDiv.removeChild(newContent);
+		// 				tasks.appendChild(newDiv);
+		// 				editButton.textContent = "Edit";
+		
+		// 		}
+		
+		// 		// const editedTask = document.querySelector(".editedTaskField").value;
+		
+		// });
+
 		editButton.addEventListener("click", () => {
 
-				const newInput = document.createElement("input");
-				newInput.type = "text";
-				newInput.placeholder = "Edit your current task...";
-				newDiv.appendChild(newInput);
-				newInput.classList.add("editedTaskField");
-				const editButtonButTextIsSave = document.createTextNode("Save");
-				editButton.removeChild(editButtonText);
-				editButton.appendChild(editButtonButTextIsSave);
-				const editedTask = document.querySelector(".editedTaskField").value;
-				
-		});
+				const newDivToAccomodateNewSearchInputAndSaveButtonOnClick = document.createElement("div");
+				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.classList.add("onEditClickCreateDiv");
 
+				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.style.width = "100%";
+				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.style.display = "flex";
+				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.style.flexDirection = "column";
+				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.style.justifyContent = "space-between";
+				
+				newDiv.appendChild(newDivToAccomodateNewSearchInputAndSaveButtonOnClick);
+				const editTaskFieldInput = document.createElement("input");
+				editTaskFieldInput.type = "text";
+				editTaskFieldInput.placeholder = "Edit your task...";
+				
+				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.appendChild(editTaskFieldInput);
+		})
 		const deleteButton = document.createElement("button");
 		deleteButton.style.background = 'red';
 		const deleteButtonText = document.createTextNode("Delete");
