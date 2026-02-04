@@ -1,3 +1,4 @@
+let id = 0;
 const addButton = document.querySelector(".AddButton");
 const taskEnterField = document.querySelector(".taskEnterField");
 const taskObjects = [];
@@ -34,17 +35,18 @@ function addTask() {
 
 				taskObjects.push({
 
+						id: id++,
 						taskName: task,
 						assigned: false,
 				});
 
 		}
-		
+
 		const newDiv = document.createElement("div");
 		const buttonWrapper = document.createElement("div");
 		buttonWrapper.style.gap = "10px";
 		stylizeDiv(newDiv);
-		const newContent = document.createTextNode(task);
+		let newContent = document.createTextNode(task);
 		newDiv.appendChild(newContent);
 
 		const editButton = document.createElement("button");
@@ -52,51 +54,48 @@ function addTask() {
 		editButton.style.background = 'green';
 		const editButtonText = document.createTextNode("Edit");
 		editButton.appendChild(editButtonText);
-		// editButton.addEventListener("click", () => {
-
-		// 		if (editButton.textContent === "Edit") {
-
-		// 				const newInput = document.createElement("input");
-		// 				newInput.classList.add("editedTaskField");
-		// 				newInput.type = "text";
-		// 				newInput.placeholder = "Edit your current task...";
-		// 				newDiv.appendChild(newInput);
-		// 				const editButtonButTextIsSave = document.createTextNode("Save");
-		// 				editButton.removeChild(editButtonText);
-		// 				editButton.appendChild(editButtonButTextIsSave);
-		// 		}else if (editButton.textContent === "Save") {
-
-		// 				const editedTask = newDiv.querySelector(".editedTaskField").value;
-		// 				newDiv.removeChild(newContent);
-		// 				const textNode = newDiv.createTextNode(editedTask);
-		// 				newDiv.appendChild(textNode);
-		// 				newDiv.removeChild(newInput);
-		// 				newDiv.removeChild(newContent);
-		// 				tasks.appendChild(newDiv);
-		// 				editButton.textContent = "Edit";
-		
-		// 		}
-		
-		// 		// const editedTask = document.querySelector(".editedTaskField").value;
-		
-		// });
 
 		editButton.addEventListener("click", () => {
 
-				const newDivToAccomodateNewSearchInputAndSaveButtonOnClick = document.createElement("div");
-				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.classList.add("onEditClickCreateDiv");
+				const editContainer = document.createElement("div");
+				editContainer.classList.add("onEditClickCreateDiv");
 
-				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.style.width = "100%";
-				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.style.display = "flex";
-				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.style.flexDirection = "column";
-				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.style.justifyContent = "space-between";
+				editContainer.style.width = "100%";
+				editContainer.style.display = "flex";
+				editContainer.style.flexDirection = "column";
+				editContainer.style.justifyContent = "space-between";
 				
-				newDiv.appendChild(newDivToAccomodateNewSearchInputAndSaveButtonOnClick);
+				newDiv.appendChild(editContainer);
 				const editTaskFieldInput = document.createElement("input");
 				editTaskFieldInput.type = "text";
 				editTaskFieldInput.placeholder = "Edit your task...";
+				editTaskFieldInput.classList.add("editedTaskField");
+
+				const saveButton = document.createElement("button");
+				saveButton.textContent = "Save";
+				saveButton.style.background = "green";
 				
-				newDivToAccomodateNewSearchInputAndSaveButtonOnClick.appendChild(editTaskFieldInput);
+				editContainer.appendChild(editTaskFieldInput);
+				editContainer.appendChild(saveButton);
+				saveButton.addEventListener("click", () => {
+
+						newDiv.removeChild(newContent)
+						const editTask =  editContainer.querySelector(".editedTaskField").value.trim();
+						if (!editTask) { return; }
+						newContent.nodeValue = updatedTask;
+
+						const taskObj = taskObjects.find(t => t.taskName === task);
+						if (taskObj) taskObj.taskName = updatedTask;
+
+						newDiv.removeChild(editContainer);
+						// const editedTextNode = document.createTextNode(newContent);
+						// newDiv.appendChild(editedTextNode);
+						// newDiv.removeChild(newContent);
+						// newDiv.appendChild(editedTask);
+						// editContainer.removeChild(editTaskFieldInput);
+						// editContainer.removeChild(editedTask);
+						// newDiv.removeChild(editContainer);
+				})
 		})
 		const deleteButton = document.createElement("button");
 		deleteButton.style.background = 'red';
@@ -140,3 +139,12 @@ taskEnterField.addEventListener("keydown", (event)=> {
 
 addButton.addEventListener("click", addTask);
 
+// loadData();
+// function loadData(){
+		
+// 		fetch('https://jsonplaceholder.typicode.com/todos?_limit=10')
+// 				.then(response => response.json())
+// 				.then(json => console.log(json))
+
+// 		renderData();
+// }
