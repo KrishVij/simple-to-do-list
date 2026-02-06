@@ -59,3 +59,7 @@ h1 {
 	justify-content: center;
 
 }
+.Completed {
+
+	text-decoration: line-through;
+}
